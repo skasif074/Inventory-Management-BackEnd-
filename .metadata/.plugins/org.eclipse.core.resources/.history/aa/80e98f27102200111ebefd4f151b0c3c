@@ -1,0 +1,46 @@
+package edu.infosys.inventoryApplication.dao;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import edu.infosys.inventoryApplication.bean.Transaction;
+
+@Repository
+public class TransactionDaoImpl implements TransactionDao {
+
+	@Autowired
+	private TransactionRepository transactionRepository;
+
+	@Override
+	public void saveTransaction(Transaction transaction) {
+		transactionRepository.save(transaction);
+	}
+
+	@Override
+	public Transaction findTransactionById(String id) {
+		Optional<Transaction> op = transactionRepository.findById(id);
+		if (op.isPresent()) {
+			return op.get();
+		}
+		return null;
+	}
+
+	@Override
+	public String findMaxTransactionIdByType(String type) {
+		return transactionRepository.findMaxTransactionIdByType(type);
+	}
+
+	@Override
+	public List<Transaction> findTransactionsByType(String type) {
+		return transactionRepository.findTransactionByType(type);
+	}
+
+	@Override
+	public void removeTransactionById(String id) {
+		transactionRepository.deleteById(id);
+	}
+	
+}

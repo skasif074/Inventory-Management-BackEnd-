@@ -1,0 +1,32 @@
+package edu.infosys.inventoryApplication.dao;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import edu.infosys.inventoryApplication.bean.Transaction;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public class TransactionDao {
+
+    @Autowired
+    private TransactionRepository transactionRepository;
+
+    public Transaction saveTransaction(Transaction transaction) {
+        return transactionRepository.save(transaction);
+    }
+
+    public List<Transaction> getAllTransactions() {
+        return transactionRepository.findAll();
+    }
+
+    public Transaction getTransactionById(String id) {
+        Optional<Transaction> optional = transactionRepository.findById(id);
+        return optional.orElse(null);
+    }
+
+    public void deleteTransaction(String id) {
+        transactionRepository.deleteById(id);
+    }
+}

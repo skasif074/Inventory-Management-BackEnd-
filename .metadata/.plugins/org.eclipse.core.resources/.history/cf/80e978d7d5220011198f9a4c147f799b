@@ -1,0 +1,33 @@
+@RestController
+@RequestMapping("/invent") // Removed trailing slash for cleaner mapping
+@CrossOrigin(origins = "http://localhost:3131", allowCredentials = "true")
+public class TransactionController {
+
+    @Autowired
+    private TransactionService service; // Only inject the service
+
+    @PostMapping("/stock")
+    public void saveTransaction(@RequestBody Transaction transaction) {
+        service.saveTransaction(transaction); // Service handles the DAO call
+    }
+
+    @GetMapping("/stock/{id}")
+    public Transaction findTransactionById(@PathVariable String id) {
+        return service.findTransactionById(id);
+    }
+
+    @DeleteMapping("/stock/{id}")
+    public void removeTransactionById(@PathVariable String id) {
+        service.removeTransactionById(id);
+    }
+
+    @GetMapping("/trans-id/{flag}")
+    public String generateId(@PathVariable int flag) {
+        return service.generateId(flag);
+    }
+
+    @GetMapping("/trans/{type}")
+    public List<Transaction> findTransactionsByType(@PathVariable String type) {
+        return service.findTransactionsByType(type);
+    }
+}

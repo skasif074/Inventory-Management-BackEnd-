@@ -1,0 +1,47 @@
+package edu.infosys.inventoryApplication.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import edu.infosys.inventoryApplication.bean.Transaction;
+import edu.infosys.inventoryApplication.dao.TransactionDao;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/transactions")
+@CrossOrigin(origins = "*") // Added CrossOrigin assuming you have a frontend (like React) calling this
+public class TransactionController {
+
+    @Autowired
+    private TransactionDao transactionDao;
+
+    @PostMapping
+    public ResponseEntity<Transaction> addTransaction(@RequestBody Transaction transaction) {
+        Transaction savedTransaction = transactionDao.saveTransaction(transaction);
+        return new ResponseEntity<>(savedTransaction, HttpStatus.CREATED);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Transaction>> getAllTransactions() {
+        List<Transaction> transactions = transactionDao.getAllTransactions();
+        return new ResponseEntity<>(transactions, HttpStatus.OK);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Transaction> getTransactionById(@PathVariable String id) {
+        Transaction transaction = transactionDao.getTransactionById(id);
+        if (transaction != null) {
+            return new ResponseEntity<>(transaction, HttpStatus.OK);
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    // Delete a transaction
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteTransaction(@PathVariable String id) {
+        transactionDao.deleteTransaction(id);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+}

@@ -1,0 +1,8 @@
+package edu.infosys.inventoryApplication.dao;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import edu.infosys.inventoryApplication.bean.Transaction;
+
+public interface TransactionRepository extends JpaRepository<Transaction, String> {
+    
+}
